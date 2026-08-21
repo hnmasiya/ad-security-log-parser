@@ -1,0 +1,13 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-08-21T08:30:00Z"/>
+    </System>
+    <EventData>
+      <Data Name="MemberName">CN=JDoe,OU=Users,DC=corp,DC=local</Data>
+      <Data Name="TargetUserName">Domain Admins</Data>
+      <Data Name="SubjectUserName">AdminUser</Data>
+    </EventData>
+  </Event>
+</Events>
