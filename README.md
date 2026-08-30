@@ -2,6 +2,8 @@
 
 A Python-based security analytics tool that parses Windows Security Event XML and detects **Active Directory Event ID 4728** activity.
 
+> **Portfolio note:** This is a focused standalone companion project. The authoritative, recruiter-facing collection of this work is maintained in [hnmasiya/cybersecurity-portfolio](https://github.com/hnmasiya/cybersecurity-portfolio), under `Active-Directory/Detection-Lab/` and related SOC evidence.
+
 The project demonstrates a practical SOC workflow:
 
 **Windows Security Logs → XML Parsing → Event Filtering → Alert Extraction → Analyst-Readable Output**
@@ -102,16 +104,6 @@ Example result:
 [!] Detected 1 Event ID 4728 security event(s).
 ```
 
-## Project Structure
-
-```text
-ad-security-log-parser/
-├── README.md
-├── ad_log_parser.py
-├── security_events.xml
-└── .gitignore
-```
-
 ## Security Context
 
 Event ID 4728 should not automatically be treated as malicious. Legitimate administrative activity can generate the same event.
@@ -127,19 +119,6 @@ In a real SOC environment, analysts would correlate the event with:
 - Privileged access policies
 
 The tool therefore demonstrates **detection and initial triage**, rather than making a definitive malicious/benign determination.
-
-## Future Enhancements
-
-Potential extensions include:
-
-- Support for additional Active Directory security Event IDs
-- CSV/JSON alert export
-- Risk scoring
-- SIEM ingestion
-- Detection-rule integration
-- Automated event correlation
-- Unit tests
-- Structured logging
 
 ## Author
 
