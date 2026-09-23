@@ -1,12 +1,19 @@
 # Active Directory Security Log Parser
 
+**Windows / Active Directory Security · Python · SOC Detection**
+
 A Python-based security analytics tool that parses Windows Security Event XML and detects **Active Directory Event ID 4728** activity.
 
+### Recruiter Quick View
+
+- **Security use case:** privileged/security-sensitive Active Directory group-change detection
+- **Workflow:** Windows Security Logs → XML Parsing → Event Filtering → Alert Extraction → Analyst Output
+- **Language:** Python 3
+- **Detection signal:** Windows Event ID 4728
+- **SOC relevance:** initial alert generation and triage support
+- **Evidence boundary:** sanitized test data; not a production monitoring system
+
 > **Portfolio note:** This is a focused standalone companion project. The authoritative, recruiter-facing collection of this work is maintained in [hnmasiya/cybersecurity-portfolio](https://github.com/hnmasiya/cybersecurity-portfolio), under `Active-Directory/Detection-Lab/` and related SOC evidence.
-
-The project demonstrates a practical SOC workflow:
-
-**Windows Security Logs → XML Parsing → Event Filtering → Alert Extraction → Analyst-Readable Output**
 
 ## Security Use Case
 
@@ -122,8 +129,8 @@ The tool therefore demonstrates **detection and initial triage**, rather than ma
 
 ## Author
 
-**Hazvinei Masiya**
+**Hazvinei Nomatter Masiya**
 
-Cybersecurity | Security Operations | IT Security
+Cybersecurity · Security Operations · IT Security
 
-GitHub: https://github.com/hnmasiya
+[Main cybersecurity portfolio](https://github.com/hnmasiya/cybersecurity-portfolio) · [GitHub profile](https://github.com/hnmasiya)
