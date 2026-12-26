@@ -134,3 +134,11 @@ The tool therefore demonstrates **detection and initial triage**, rather than ma
 Cybersecurity · Security Operations · IT Security
 
 [Main cybersecurity portfolio](https://github.com/hnmasiya/cybersecurity-portfolio) · [GitHub profile](https://github.com/hnmasiya)
+
+## Lab write-up
+
+**What I tested:** a Python tool that reads Windows Security Event XML and picks out event 4728 (member added to a security-enabled global group).
+
+**What I found:** on the sanitised sample file it detected 1 event: JDoe added to Domain Admins by AdminUser on 2026-08-21 at 08:30 UTC.
+
+**What I'd fix next:** cover the local and universal group events (4732 and 4756) and add sample events that should not raise an alert.
