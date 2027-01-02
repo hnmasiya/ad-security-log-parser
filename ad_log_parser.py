@@ -4,11 +4,12 @@ import xml.etree.ElementTree as ET
 
 EVENT_NAMESPACE = "http://schemas.microsoft.com/win/2004/08/events/event"
 NAMESPACE = {"ns": EVENT_NAMESPACE}
-DETECTION_EVENT_ID = "4728"
+# Member added to a security-enabled global, local or universal group.
+DETECTION_EVENT_IDS = {"4728": "global", "4732": "local", "4756": "universal"}
 
 
 def parse_ad_privilege_changes(xml_file_path):
-    """Parse Windows Security Event XML and identify Event ID 4728 events."""
+    """Parse Windows Security Event XML and identify members added to security groups."""
     flagged_events = []
 
     try:
@@ -23,7 +24,7 @@ def parse_ad_privilege_changes(xml_file_path):
 
             event_id = event_id_node.text
 
-            if event_id != DETECTION_EVENT_ID:
+            if event_id not in DETECTION_EVENT_IDS:
                 continue
 
             time_created = event.find(".//ns:System/ns:TimeCreated", NAMESPACE)
@@ -41,7 +42,10 @@ def parse_ad_privilege_changes(xml_file_path):
                 if name:
                     event_data[name] = data.text or ""
 
-            target_user = event_data.get("MemberName", "Unknown Target")
+            # Local group events often log MemberName as "-", so fall back to the SID.
+            target_user = event_data.get("MemberName", "")
+            if target_user in ("", "-"):
+                target_user = event_data.get("MemberSid") or "Unknown Target"
             target_group = event_data.get("TargetUserName", "Unknown Group")
             actor_admin = event_data.get("SubjectUserName", "Unknown Actor")
 
@@ -76,12 +80,12 @@ def print_alerts(alerts):
     print()
 
     if not alerts:
-        print("[+] No Event ID 4728 events detected.")
+        print("[+] No group membership additions detected.")
         return
 
     print(
-        f"[!] Detected {len(alerts)} Event ID 4728 "
-        "security event(s)."
+        f"[!] Detected {len(alerts)} group membership "
+        "addition(s)."
     )
     print()
 
@@ -100,7 +104,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=(
             "Parse Windows Security Event XML and detect "
-            "Active Directory Event ID 4728 activity."
+            "members added to security groups (4728, 4732, 4756)."
         )
     )
     parser.add_argument(
