@@ -10,4 +10,28 @@
       <Data Name="SubjectUserName">AdminUser</Data>
     </EventData>
   </Event>
+
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4732</EventID>
+      <TimeCreated SystemTime="2026-08-21T08:35:00Z"/>
+    </System>
+    <EventData>
+      <Data Name="MemberName">-</Data>
+      <Data Name="MemberSid">S-1-5-21-1000-1000-1000-1105</Data>
+      <Data Name="TargetUserName">Administrators</Data>
+      <Data Name="SubjectUserName">AdminUser</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4756</EventID>
+      <TimeCreated SystemTime="2026-08-21T08:40:00Z"/>
+    </System>
+    <EventData>
+      <Data Name="MemberName">CN=ASmith,OU=Users,DC=corp,DC=local</Data>
+      <Data Name="TargetUserName">Enterprise Admins</Data>
+      <Data Name="SubjectUserName">AdminUser</Data>
+    </EventData>
+  </Event>
 </Events>
